@@ -18,8 +18,14 @@ func TestPage(t *testing.T) {
 	defer func() { nonce = old }()
 	w := httptest.NewRecorder()
 	handler(w, httptest.NewRequest("GET", origin+"/", nil))
-	if w.Code != 200 || !strings.Contains(w.Body.String(), nonce) || strings.Contains(w.Body.String(), "LOCAL_NONCE") {
+	body := w.Body.String()
+	if w.Code != 200 || !strings.Contains(body, nonce) || strings.Contains(body, "LOCAL_NONCE") {
 		t.Fatal("page session missing")
+	}
+	for _, marker := range []string{"V0.6", "近体格律", "逐字词谱", "虞美人"} {
+		if !strings.Contains(body, marker) {
+			t.Fatalf("page missing %s", marker)
+		}
 	}
 }
 func TestGateway(t *testing.T) {

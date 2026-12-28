@@ -1,6 +1,6 @@
 # 墨间 · Mojian
 
-面向 Windows 的本地诗词创作工具。支持横竖排编辑、声律检查、意象与典故检索、名篇赏读、书斋存稿和带印章的 PNG 诗笺导出。
+面向 Windows 的本地诗词创作工具。支持近体格律与九种词牌逐字校验、横竖排编辑、意象与典故检索、名篇赏读、书斋存稿和带印章的 PNG 诗笺导出。
 
 ## 使用
 
@@ -19,10 +19,11 @@ Windows x64，Go 1.24 或更高版本。仅使用 Go 标准库。在仓库根目
 .\Mojian.exe
 ```
 
-也可以单独运行测试和构建。
+也可以单独运行测试和构建。安装了 Node.js 时可另跑格律规则测试。
 
 ```powershell
 go test ./...
+node scripts/test_prosody.mjs
 go build -trimpath -ldflags="-s -w" -o Mojian.exe .
 ```
 
@@ -34,7 +35,7 @@ go build -trimpath -ldflags="-s -w" -o Mojian.exe .
 | `main.go` | 本机监听和浏览器启动 |
 | `server.go` | 页面服务、模型列表和对话接口 |
 | `server_test.go` | 使用模拟响应的离线测试 |
-| `scripts/` | 测试与构建脚本 |
+| `scripts/` | 构建与格律规则测试脚本 |
 | `docs/` | 使用说明 |
 | `third_party/` | Go 许可声明，读音数据声明保留在网页末尾 |
 

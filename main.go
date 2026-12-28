@@ -23,7 +23,7 @@ func main() {
 		fmt.Scanln()
 		return
 	}
-	fmt.Println("Mojian v0.5  |  " + origin + "\nKeep this window open. Press Ctrl+C to stop.")
+	fmt.Println("Mojian v0.6  |  " + origin + "\nKeep this window open. Press Ctrl+C to stop.")
 	if runtime.GOOS == "windows" {
 		exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", origin).Start()
 	}
